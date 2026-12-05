@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: Compare two providers' models through Kaeso
+
+prompts:
+  - 'Answer in one short sentence: {{question}}'
+
+providers:
+  - id: openai:chat:claude-haiku-4-5
+    label: Claude Haiku 4.5
+    config:
+      apiBaseUrl: '{{env.KAESO_BASE_URL}}/v1'
+      apiKeyEnvar: KAESO_API_KEY
+      headers:
+        kaeso-tags: promptfoo
+  - id: openai:chat:deepseek-v4-flash
+    label: DeepSeek V4 Flash
+    config:
+      apiBaseUrl: '{{env.KAESO_BASE_URL}}/v1'
+      apiKeyEnvar: KAESO_API_KEY
+      showThinking: false
+      headers:
+        kaeso-tags: promptfoo
+
+tests:
+  - vars:
+      question: What is the chemical symbol for gold?
+    assert:
+      - type: icontains
+        value: Au
+  - vars:
+      question: How many days are in a leap year?
+    assert:
+      - type: icontains
+        value: '366'
